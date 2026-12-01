@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nuverlan-enterprise-ai"
+version = "0.1.0"
+description = "Nuverlan Enterprise AI application"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["app*", "worker*"]
+
+[tool.setuptools.package-data]
+app = ["static/**/*", "templates/**/*"]
