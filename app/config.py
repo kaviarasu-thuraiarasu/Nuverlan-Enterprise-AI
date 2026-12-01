@@ -23,3 +23,8 @@ class AppConfig(BaseSettings):
     min_relevance:float=0.25
     hitl_enabled:bool = True
     model_config = SettingsConfigDict(env_file=".env", extra='ignore')
+
+
+@lru_cache()
+def settings() -> AppConfig:
+    return AppConfig()
